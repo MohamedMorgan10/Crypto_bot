@@ -3,6 +3,5 @@ pandas
 requests
 gspread
 oauth2client
-numpy
+numpy<2
 scikit-learn
-EOF
