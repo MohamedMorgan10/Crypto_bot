@@ -3,37 +3,17 @@ import pandas as pd
 import requests
 import numpy as np
 import time
-import subprocess
-import sys
 from datetime import datetime
-
-# --- AUTO-FIX: Dependency Check & Import ---
-def install_and_import(package):
-    try:
-        __import__(package)
-    except ImportError:
-        subprocess.check_call([sys.executable, "-m", "pip", "install", package])
-
-# Ensure critical libraries are present
-try:
-    import gspread
-    from oauth2client.service_account import ServiceAccountCredentials
-    from sklearn.neural_network import MLPRegressor
-    from sklearn.preprocessing import MinMaxScaler
-except ImportError:
-    install_and_import("gspread")
-    install_and_import("oauth2client")
-    install_and_import("scikit-learn")
-    import gspread
-    from oauth2client.service_account import ServiceAccountCredentials
-    from sklearn.neural_network import MLPRegressor
-    from sklearn.preprocessing import MinMaxScaler
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import MinMaxScaler
 
 # --- 1. Page Configuration ---
 st.set_page_config(page_title="Crypto Bot Pro", page_icon="🚀", layout="wide")
 st.title("🚀 Crypto Bot: Top 200 Scanner & AI Analyst")
 
-# --- 2. Helper Functions (CRITICAL FIXES) ---
+# --- 2. Helper Functions ---
 def safe_float(val):
     """
     Prevents ValueError crash by handling empty strings/None types.
@@ -61,11 +41,12 @@ def connect_to_sheet():
         sheet = client.open("Crypto_Bot_Logger").sheet1
         return sheet
     except Exception as e:
+        print(f"Connection Error: {e}") # Log error to console for debugging
         return None
 
 sheet = connect_to_sheet()
 if not sheet:
-    st.error("❌ Database Connection Failed. Check Google Sheet name.")
+    st.error("❌ Database Connection Failed. Check Google Sheet name and Secrets.")
     st.stop()
 
 # --- 4. Constants & API Functions ---
@@ -309,7 +290,7 @@ with tab5:
         else:
             st.info("No closed trades to analyze yet.")
 
-# --- TAB 6: SIMULATOR (MANUAL TRADER RESTORED) ---
+# --- TAB 6: SIMULATOR (MANUAL TRADER) ---
 with tab6:
     st.subheader("🤖 AI Analyst & Manual Simulator")
     
@@ -392,7 +373,7 @@ with tab6:
         else:
             st.info("No active trades.")
 
-    # --- C. AI Analysis Section (Existing) ---
+    # --- C. AI Analysis Section ---
     st.divider()
     st.subheader("🧠 AI Market Signals")
     
@@ -425,9 +406,4 @@ with tab6:
 # --- Auto Run Logic ---
 if auto_run:
     time.sleep(60)
-    st.rerun()import streamlit as st
-
-st.title("🎈 My new app")
-st.write(
-    "Let's start building! For help and inspiration, head over to [docs.streamlit.io](https://docs.streamlit.io/)."
-)
+    st.rerun()
