@@ -1,1 +1,10 @@
 streamlit
+pandas
+requests
+gspread
+oauth2client
+numpy
+streamlit
+scikit-learn
+EOF
+streamlit
